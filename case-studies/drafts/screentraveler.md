@@ -37,5 +37,5 @@ pauses; there is no bypass code. The check engine is storage-agnostic, so the
 SSRF blocklist, CSS-only selectors, AES-GCM session profiles, IDOR tests at
 the service layer. Stack: Next.js 16, Drizzle+Turso, Playwright+Chromium
 (lazily imported, with the file-tracing fix that keeps Vercel bundles whole).
-Repo: https://github.com/webdevshayan/screentraveler — live:
+Repo: https://github.com/webdevshayan/screentraveler, live:
 https://screentraveler.vercel.app

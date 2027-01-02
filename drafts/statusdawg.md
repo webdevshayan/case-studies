@@ -4,7 +4,7 @@
 
 StatusDawg is a free status-page service. Point it at your endpoints and you get a public status page at `/status/<slug>`, automatic incident detection, subscriber alerting, and LLM-written incident summaries with a guard that rejects invented facts.
 
-The guard is the point. An LLM confidently publishing "root cause: DDoS" on your status page is worse than no summary. The model only ever sees structured JSON — timestamps, status codes, latencies, never page HTML — and a post-generation guard extracts every number and timestamp from the output and requires each to exist in the input. A mock summary claiming *"Root cause: DDoS attack of 9999 requests per second for 42 minutes"* was rejected in testing and replaced with a deterministic template.
+The guard is the point. An LLM confidently publishing "root cause: DDoS" on your status page is worse than no summary. The model only ever sees structured JSON (timestamps, status codes, latencies, never page HTML), and a post-generation guard extracts every number and timestamp from the output and requires each to exist in the input. A mock summary claiming *"Root cause: DDoS attack of 9999 requests per second for 42 minutes"* was rejected in testing and replaced with a deterministic template.
 
 Incident detection is deliberately unhysterical: 3 consecutive failures open an incident, 3 successes resolve it — a blip is not an outage. And since a multi-tenant checker fetching user-supplied URLs is a classic SSRF pivot, every redirect hop re-resolves DNS and re-applies the blocklist; the transport connects to the validated IP only.
 

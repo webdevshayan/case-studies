@@ -32,5 +32,5 @@ process, or online via GET /verify/receipt. Detection runs in one module
 scrypt-hashed key; the dashboard is multi-user with IDOR-tested isolation.
 Honest limits: p95 budget includes a scrypt cost per verify, heuristics are
 advisory signals not a security boundary, and billing is v1 (overage is
-counted). Repo: https://github.com/webdevshayan/metaguard — live:
+counted). Repo: https://github.com/webdevshayan/metaguard, live:
 https://metaguard-alpha.vercel.app

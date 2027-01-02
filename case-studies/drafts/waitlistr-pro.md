@@ -35,5 +35,5 @@ Cloudflare account), a persistent replay ledger in Turso (the in-memory one
 failed the moment requests hit a second instance — found in live testing),
 and a DB-backed 5/min/IP rate limit for the same reason. Embeddable widget
 that builds its iframe with DOM APIs; CSV export for owners. Stack: Next.js
-16, Drizzle+Turso, Tailwind 4. Repo: https://github.com/webdevshayan/waitlistr-pro —
+16, Drizzle+Turso, Tailwind 4. Repo: https://github.com/webdevshayan/waitlistr-pro,
 live: https://waitlistr-pro.vercel.app

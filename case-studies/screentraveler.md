@@ -13,7 +13,7 @@ notification credentials (Telegram, Resend) could not be assumed. And the
 product's hardest rule was ethical: captchas are *reported*, never bypassed.
 
 **Architecture.** See ARCHITECTURE.md in the repo — the short version: a
-service layer that owns authorization (every query joins on the session user —
+service layer that owns authorization (every query joins on the session user,
 the IDOR wall), and a storage-agnostic check engine (`runWatch(EngineDb, …)`)
 behind two page fetchers: fetch+cheerio by default, real Chromium
 (`@sparticuz/chromium`) for `render: true` watches, with screenshots stored as

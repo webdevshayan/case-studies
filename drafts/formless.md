@@ -10,9 +10,9 @@ Formless is a form backend for static sites. Paste one script tag:
 
 and the page grows a form. Submissions land in your Telegram (email optional) behind a spam filter, with a dashboard for review, spam scores and flags, CSV export, and a 50/month free quota.
 
-No backend to wire. The embed is a static ~2.7KB gzipped script — no eval, no inline handlers, size enforced by a test that fails past budget — and it degrades to an iframe fallback on sites whose CSP would block it.
+No backend to wire. The embed is a static ~2.7KB gzipped script (no eval, no inline handlers, size enforced by a test that fails past budget), and it degrades to an iframe fallback on sites whose CSP would block it.
 
-Spam handling is honest by design: every submission is stored with its score and flags — honeypot, URL/gibberish/velocity heuristics — and a score over 70 only suppresses the notification, never the record. You tune thresholds against data instead of wondering where the leads went.
+Spam handling is honest by design: every submission is stored with its score and flags (honeypot, URL/gibberish/velocity heuristics), and a score over 70 only suppresses the notification, never the record. You tune thresholds against data instead of wondering where the leads went.
 
 Honest limitations: Telegram/email delivery needs your own bot or Resend token — until then submissions show "delivery pending" in the dashboard. Submits currently pay cross-region database latency (~1.3–1.7s), with co-location documented as the fix. Form creation is API-first for now; a dashboard create-form is coming.
 

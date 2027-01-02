@@ -1,7 +1,7 @@
 # MetaGuard — case study
 
-**Problem.** Site owners want to tell AI bots from humans — for analytics
-honesty, rate shaping, or content protection — without the hostile
+**Problem.** Site owners want to tell AI bots from humans (for analytics
+honesty, rate shaping, or content protection) without the hostile
 fingerprinting arms race of commercial WAFs. MetaGuard is the reverse business:
 one API call (`POST /verify`) returns `{verdict, confidence, receipt}`, and the
 receipt is a compact JWT-compatible token the site owner can verify **offline**
@@ -21,9 +21,9 @@ secret. Receipts: `header.payload.signature` with `{"alg":"HS256","typ":"MGVR"}`
 
 **The hard part.** Two bugs that only live traffic could expose. First, the
 API contract: the spec pins `POST /verify` at the site root, but the handler
-was scaffolded under `/api/verify` — curl got HTML 404 pages, and the fix was a
+was scaffolded under `/api/verify`: curl got HTML 404 pages, and the fix was a
 route move plus a redeploy. Second, a real detection gap: Google signals an
-invalid key with **400**, not 401 — a classifier that rotates only on
+invalid key with **400**, not 401, so a classifier that rotates only on
 401/403/5xx would have surfaced the wrong thing; a message-aware rule now
 rotates on auth-signalling 400s. And the counter that powers "free 10k/day"
 was computed but never persisted — invisible locally, obvious the moment the
